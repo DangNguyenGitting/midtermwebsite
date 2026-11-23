@@ -8,10 +8,8 @@ Lighthouse Audit:
 
 Contextual Links: Index and Projects (Under H2)
 
-
-
-
-
+Schema Check for PROJECTS:
+![SchemaChecker](/Images/SchemaCheck.png)
 
 Page Departures:
 The page departure from the additional project subpages were done since it seemed a bit redundant to have a page that overviews all projects - while also having multiple subpages looking even deeper into each individual project (when there isn't that much more explaining needed since its a portfolio piece and not a CV.) It was also a lot of unneeded extra work.
