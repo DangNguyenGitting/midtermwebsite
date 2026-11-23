@@ -80,6 +80,14 @@ header h1 a {
   height: 1.875rem;
 }
 
+.intro {
+  grid-column: 1 / -1;
+}
+
+.intro {
+  flex: 1 1 100%;
+}
+
 /* Visually hidden: invisible on screen, still read by screen readers */
 
 .visually-hidden {

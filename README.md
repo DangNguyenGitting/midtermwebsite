@@ -1,5 +1,16 @@
 # MidTerm-Website
 
+ASSIGNMENT WEEK 11:
+
+Changes: Created on the index.html and projects.html
+Lighthouse Audit: 
+![Accessibility Testing on the Projects Page.](/Images/Accessibility_1122_Week11.png)
+
+Contextual Links: Index and Projects (Under H2)
+
+
+
+
 
 
 Page Departures:
@@ -44,3 +55,4 @@ Focus on surface: 5.44:1
 Border on background: 4.54:1
 Border on surface: 4.13:1
 White on black: 21:1 (skip link)
+
