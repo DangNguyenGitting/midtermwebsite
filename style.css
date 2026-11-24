@@ -10,6 +10,27 @@ not by how they look.
    Focus:      #005fcc
    Hover:      #b100e6
 
+  DARK THEME
+   Background: #121212     
+   Surface:    #1f2127     
+   Text:       #f2f2f2
+   Accent:     #e0a3f5     
+   Hover:      #efc4fb     
+   Border:     #8c8c8c
+   Focus:      #6cb4ff
+
+   DARK THEME CONTRAST:
+   Text on background     #f2f2f2 on #121212   16.73  pass
+   Text on surface        #f2f2f2 on #1f2127   14.37  pass
+   Link on background     #e0a3f5 on #121212    9.57  pass
+   Link on surface        #e0a3f5 on #1f2127    8.22  pass
+   Link hover on bg       #efc4fb on #121212   12.45  pass
+   Link hover on surface  #efc4fb on #1f2127   10.70  pass
+   Button text on accent  #121212 on #e0a3f5    9.57  pass
+   Border on background   #8c8c8c on #121212    5.57  pass
+   Focus on background    #6cb4ff on #121212    8.57  pass
+
+
    Lighthouse Accessibility Check: The Lighthouse check with each page for
    accessibility is scored at 100. 
 
@@ -24,37 +45,76 @@ not by how they look.
   --color-surface: #f3f4f6;
   --color-text: #1a1a1a;
   --color-accent: #8501a3;
+  --color-accent-hover: #b100e6;
   --color-border: #767676;
   --color-focus: #005fcc;
-  --color-accent-hover: #b100e6;
+
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+
+  --font-size-h1: 2.5rem;
+  --font-size-h2: 2rem;
+  --font-size-h3: 1.5rem;
+  --font-size-h4: 1.25rem;
+  --line-height-heading: 1.2;
+
+  --border-width: 1px;
+  --border: var(--border-width) solid var(--color-border);
+  --media-ratio: 16 / 9;
+}
+
+/* Dark theme */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-background: #121212;
+    --color-surface: #1f2127;
+    --color-text: #f2f2f2;
+    --color-accent: #e0a3f5;
+    --color-accent-hover: #efc4fb;
+    --color-border: #8c8c8c;
+    --color-focus: #6cb4ff;
+  }
 }
 
 /* Header and Nav */
 
 header {
   display: flex;
-  flex-direction: column;  
-  align-items: center;      
+  flex-direction: column;
+  align-items: center;
   text-align: center;
-  gap: 1rem;
-  border-bottom: 1px solid var(--color-border);
+  gap: var(--space-md);
+  border-bottom: var(--border);
 }
 
+/* Nested component */
 .sitename {
   margin: 0;
-  font-size: 2.5rem;
+  font-size: var(--font-size-h1);
   font-weight: bold;
-  line-height: 1.2;
-}
+  line-height: var(--line-height-heading);
 
-.sitename a {
-  color: var(--color-text);
-  text-decoration: none;
+  & a {
+    color: var(--color-text);
+    text-decoration: none;
+
+    &:visited {
+      color: var(--color-text);
+    }
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+    }
+  }
 }
 
 header h1.pagetitle {
-  margin: 0 0 0.5rem;
-  font-size: 2rem;
+  margin: 0 0 var(--space-sm);
+  font-size: var(--font-size-h2);
 }
 
 header h1 {
@@ -62,14 +122,14 @@ header h1 {
 }
 
 header nav {
-  display: flex;            
+  display: flex;
   justify-content: center;
   margin: 0;
   padding: 0;
   flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
+  gap: var(--space-sm) var(--space-lg);
 }
- 
+
 header h1 a {
   color: var(--color-text);
   text-decoration: none;
@@ -82,9 +142,6 @@ header h1 a {
 
 .intro {
   grid-column: 1 / -1;
-}
-
-.intro {
   flex: 1 1 100%;
 }
 
@@ -106,20 +163,21 @@ header h1 a {
 
 .skiplink {
   position: absolute;
-  top: 0.5rem;
-  left: 0.5rem;
+  top: var(--space-sm);
+  left: var(--space-sm);
   z-index: 100;
-  padding: 0.5rem 1rem;
-  background: #000;
-  color: #fff;
-  transform: translateY(calc(-100% - 1rem));
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-text);
+  color: var(--color-background);
+  transform: translateY(calc(-100% - var(--space-md)));
 }
 
 .skiplink:focus-visible {
   transform: translateY(0);
 }
 
-/* Focus styles: blue ring (#005fcc) is 6:1 against the white page */
+/* Focus styles: blue ring (#005fcc) is 6:1 against the white page
+Focus styles with dark: the focus colour has strong contrast in both themes */
 
 a:focus-visible,
 button:focus-visible,
@@ -144,17 +202,12 @@ nav a[aria-current="page"] {
   text-decoration-thickness: 0.2em;
 }
 
-.sitename a:hover,
-.sitename a:focus-visible {
-  text-decoration: underline;
-}
-
 a, a:visited {
   color: var(--color-accent);
 }
- 
-.skiplink,.skiplink:visited, .skiplink:hover {
-  color: white;
+
+.skiplink,.skiplink:visited,.skiplink:hover {
+  color: var(--color-background);
 }
 
 a:hover {
@@ -183,46 +236,46 @@ body {
   grid-template-rows: auto 1fr auto;
   min-height: 100vh;
 }
- 
+
 h1,h2,h3,h4 {
-  line-height: 1.2;
-  margin: 0 0 0.5rem;
-}
- 
-h1 {
-  font-size: 2.5rem;
-}
- 
-h2 {
-  font-size: 2rem;
-}
- 
-h3 {
-  font-size: 1.5rem;
-}
- 
-h4 {
-  font-size: 1.25rem;
-}
- 
-p {
-  margin: 0 0 1rem;
+  line-height: var(--line-height-heading);
+  margin: 0 0 var(--space-sm);
 }
 
- 
+h1 {
+  font-size: var(--font-size-h1);
+}
+
+h2 {
+  font-size: var(--font-size-h2);
+}
+
+h3 {
+  font-size: var(--font-size-h3);
+}
+
+h4 {
+  font-size: var(--font-size-h4);
+}
+
+p {
+  margin: 0 0 var(--space-md);
+}
+
 img {
   max-width: 100%;
   height: auto;
 }
 
-.projecthomeicon,.ProjectImage {
+.projecthomeicon,
+.ProjectImage {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: var(--media-ratio);
   object-fit: cover;
 }
- 
+
 .aboutusimage {
   width: 100%;
   max-width: 20rem;
@@ -232,28 +285,35 @@ img {
  
 /*Page padding*/
  
-header,
-main,
-footer {
-  padding: 1.5rem 1rem;
+header,main,footer {
+  padding: var(--space-lg) var(--space-md);
 }
- 
-/*Main content*/
- 
+
 main {
   display: grid;
-  gap: 2rem;
+  gap: var(--space-xl);
   align-content: start;
 }
- 
+
 main section {
   display: grid;
-  gap: 1rem;
+  gap: var(--space-md);
 }
  
+/* Card */
 article {
-  padding: 1rem;
-  border: 1px solid var(--color-border);
+  --card-background: var(--color-background);
+  --card-border-color: var(--color-border);
+
+  padding: var(--space-md);
+  background: var(--card-background);
+  border: var(--border-width) solid var(--card-border-color);
+}
+
+/* Variant*/
+.article--highlight {
+  --card-background: var(--color-surface);
+  --card-border-color: var(--color-accent);
 }
  
 figure {
@@ -261,7 +321,7 @@ figure {
 }
  
 figcaption h3 {
-  margin: 0.75rem 0 0.25rem;
+  margin: var(--space-sm) 0 var(--space-xs);
 }
  
 figcaption p {
@@ -272,7 +332,7 @@ iframe {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: var(--media-ratio);
   border: 0;
 }
  
@@ -280,48 +340,51 @@ iframe {
  
 label {
   display: block;
-  margin-top: 1rem;
+  margin-top: var(--space-md);
   font-weight: bold;
 }
- 
-input[type="text"], input[type="email"], input[type="tel"],textarea {
+
+/* Colours are set so the fields follow the dark theme too */
+input[type="text"],input[type="email"],input[type="tel"],textarea {
   display: block;
   width: 100%;
-  padding: 0.5rem;
+  padding: var(--space-sm);
   font: inherit;
-  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  background: var(--color-background);
+  border: var(--border);
 }
- 
+
 textarea {
-  margin-top: 1rem;
+  margin-top: var(--space-md);
 }
- 
+
 fieldset {
-  margin: 1rem 0 0;
-  border: 1px solid var(--color-border);
+  margin: var(--space-md) 0 0;
+  border: var(--border);
 }
- 
+
 fieldset label {
   display: inline-block;
-  margin: 0 1rem 0 0.25rem;
+  margin: 0 var(--space-md) 0 var(--space-xs);
   font-weight: normal;
 }
- 
+
 button {
-  margin: 1rem 0.5rem 0 0;
-  padding: 0.75rem 1.25rem;
+  margin: var(--space-md) var(--space-sm) 0 0;
+  padding: var(--space-md) var(--space-lg);
   font: inherit;
   color: var(--color-background);
   background: var(--color-accent);
-  border: 1px solid var(--color-accent);
+  border: var(--border-width) solid var(--color-accent);
   cursor: pointer;
 }
- 
+
 button[type="reset"] {
   color: var(--color-accent);
   background: var(--color-background);
 }
- 
+
 /*Tables*/
  
 table {
@@ -330,16 +393,16 @@ table {
 }
  
 caption {
-  padding: 0.5rem 0;
-  font-size: 1.25rem;
+  padding: var(--space-sm) 0;
+  font-size: var(--font-size-h4);
   font-weight: bold;
   text-align: left;
 }
- 
-th, td {
-  padding: 0.5rem;
+
+th,td {
+  padding: var(--space-sm);
   text-align: left;
-  border: 1px solid var(--color-border);
+  border: var(--border);
 }
  
 thead th, tfoot th, tfoot td {
@@ -349,47 +412,45 @@ thead th, tfoot th, tfoot td {
 /*Footer*/
  
 footer {
-  border-top: 1px solid var(--color-border);
+  border-top: var(--border);
 }
- 
+
 footer h4,
 .footerheading {
   margin: 0;
-  font-size: 1.25rem;
+  font-size: var(--font-size-h4);
 }
- 
-/*Icon row (Flexbox)*/
+
+/* Icon row */
 footer nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
-  margin-top: 1rem;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
 }
- 
+
 /* Breakpoint */
 @media (min-width: 53em) {
   header,
   main,
   footer {
-    padding-inline: max(1rem, calc((100% - 60rem) / 2));
+    padding-inline: max(var(--space-md), calc((100% - 60rem) / 2));
   }
- 
-  #main section,
-  #projectmain section {
+
+  #main section, #projectmain section {
     grid-template-columns: repeat(3, 1fr);
   }
- 
+
   #main section > h2,
   #projectmain section > h2 {
     grid-column: 1 / -1;
   }
- 
-  #faqmain,
-  #contactmain {
+
+  #faqmain, #contactmain {
     grid-template-columns: 1fr 1fr;
     align-items: start;
   }
- 
+
   #contactmain form {
     grid-row: 1 / 3;
   }
@@ -399,9 +460,9 @@ footer nav {
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+    transition-duration: 0.01ms;
+    scroll-behavior: auto;
   }
 }
