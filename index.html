@@ -10,71 +10,73 @@
 </head>
 <body>
 
+<!-- Skip link: first focusable element so keyboard users can bypass the nav -->
 <a href="#main" class="skiplink">Skip to the main content.</a>
 
-  <header>
+<!-- ===== SITE HEADER: site name, page title, primary navigation ===== -->
+<header>
   <p class="sitename">
     <a href="index.html" aria-current="page">Dang Nguyen's Website</a>
   </p>
   <h1 class="pagetitle">Freelance Video Editing, Graphic Design and Data Analytics</h1>
 
-    <nav aria-label="Main">
-      <a href="Main Pages/projects.html">Projects</a>
-      <a href="Main Pages/about.html">About</a>
-      <a href="Main Pages/contact.html">Contact</a>
-      <a href="Main Pages/faq.html">FAQ</a>
-      <a href="Main Pages/legal.html">Terms of Service</a>
-    </nav>
-  
-  </header>
+  <nav aria-label="Main">
+    <a href="main-pages/projects.html">Projects</a>
+    <a href="main-pages/about.html">About</a>
+    <a href="main-pages/contact.html">Contact</a>
+    <a href="main-pages/faq.html">FAQ</a>
+    <a href="main-pages/legal.html">Terms of Service</a>
+  </nav>
+</header>
 
-  <main id="main" tabindex="-1">
-    <section>
-      <h2>Project Highlights</h2>
-      <p class="intro">I take on freelance work in video editing, graphic design and data analytics. Browse the <a href="Main%20Pages/projects.html">full project portfolio</a>, read <a href="Main%20Pages/about.html">more about my background</a>, or <a href="Main%20Pages/contact.html">check my availability and send a business enquiry</a>. Please review the <a href="Main%20Pages/legal.html">Terms of Service</a> before booking.</p>
+<!-- ===== MAIN CONTENT ===== -->
+<!-- tabindex="-1" lets the skip link move focus here -->
+<main id="main" tabindex="-1">
 
+  <!-- Project highlights: one preview card per service, each deep-linking into projects.html -->
+  <section>
+    <h2>Project Highlights</h2>
+    <p class="intro">I take on freelance work in video editing, graphic design and data analytics. Browse the <a href="main-pages/projects.html">full project portfolio</a>, read <a href="main-pages/about.html">more about my background</a>, or <a href="main-pages/contact.html">check my availability and send a business enquiry</a>. Please review the <a href="main-pages/legal.html">Terms of Service</a> before booking.</p>
 
-      <article>
-        <h3>Video Editing</h3>
-        <a href="Main Pages/projects.html#VideoHeader" aria-label="Hyperlink to Video Editing Section of Projects"><img class="projecthomeicon"  src="Images/LebronVideo.webp" alt="Lebron James taking a video with a phone"></a>
-      </article>
- 
+    <article>
+      <h3>Video Editing</h3>
+      <a href="main-pages/projects.html#VideoHeader" aria-label="Hyperlink to Video Editing Section of Projects"><img class="projecthomeicon" src="images/lebron-video.webp" alt="Lebron James taking a video with a phone"></a>
+    </article>
 
-      <article>
-        <h3>Graphic Design</h3>
-        <a href="Main Pages/projects.html#GraphicHeader" aria-label="Hyperlink to Graphic Design Section of Projects"><img class="projecthomeicon"  src="Images/SpongeBob and Patrick.jpg" alt="Spongebob dunking a basketball while Patrick poses with his arms out."></a>
-      </article>
+    <article>
+      <h3>Graphic Design</h3>
+      <a href="main-pages/projects.html#GraphicHeader" aria-label="Hyperlink to Graphic Design Section of Projects"><img class="projecthomeicon" src="images/spongebob-and-patrick.jpg" alt="Spongebob dunking a basketball while Patrick poses with his arms out."></a>
+    </article>
 
+    <article>
+      <h3>Data Analytics</h3>
+      <a href="main-pages/projects.html#MarketHeader" aria-label="Hyperlink to Market Research Section of Projects"><img class="projecthomeicon" src="images/lebron-james-thinking.jpg" alt="Lebron James in a smart looking suit with a hand on his chin."></a>
+    </article>
 
+  </section>
+</main>
 
-      <article>
-        <h3>Data Analytics</h3>
-        <a href="Main Pages/projects.html#MarketHeader" aria-label="Hyperlink to Market Research Section of Projects"><img class="projecthomeicon"  src="Images/LebronJamesThinking.jpg" alt="Lebron James in a smart looking suit with a hand on his chin."></a>
-      </article>
-
-
-    </section>
-  </main>
-
+<!-- ===== SITE FOOTER: legal summary and contact links ===== -->
 <footer>
-    <h2 class="footerheading">Legal</h2>
-    <p id="legal">Except for fraud, death, personal injury, or wilful misconduct, each Party's aggregate liability shall not exceed 25,000 EUR. The Supplier shall provide at least seven ( 7 ) days prior written notice of any material deprecation of an API materially affecting the services. Whereas, the Purchaser and the Processor desire to enter into this Statement of Work governed by the laws of Singapore.</p>
-    <nav aria-label="Contact links">
-        <a href="mailto:nguy1269@algonquinlive.com">
-            <img class="mail" src="Images/MailImage.webp" alt="">
-            <span class="visually-hidden">Email Dang Nguyen</span>
-        </a>
+  <h2 class="footerheading">Legal</h2>
+  <p id="legal">Except for fraud, death, personal injury, or wilful misconduct, each Party's aggregate liability shall not exceed 25,000 EUR. The Supplier shall provide at least seven ( 7 ) days prior written notice of any material deprecation of an API materially affecting the services. Whereas, the Purchaser and the Processor desire to enter into this Statement of Work governed by the laws of Singapore.</p>
 
-        <a href="mailto:nguy1269@algonquinlive.com">
-            <img class="mail" src="Images/MailImage.webp" alt="">
-            <span class="visually-hidden">Email Dang Nguyen</span>
-        </a>
+  <nav aria-label="Contact links">
+    <a href="mailto:nguy1269@algonquinlive.com">
+      <img class="mail" src="images/mail-image.webp" alt="">
+      <span class="visually-hidden">Email Dang Nguyen</span>
+    </a>
 
-        <a href="mailto:nguy1269@algonquinlive.com">
-            <img class="mail" src="Images/MailImage.webp" alt="">
-            <span class="visually-hidden">Email Dang Nguyen</span>
-        </a>
-      </nav>
+    <a href="mailto:nguy1269@algonquinlive.com">
+      <img class="mail" src="images/mail-image.webp" alt="">
+      <span class="visually-hidden">Email Dang Nguyen</span>
+    </a>
+
+    <a href="mailto:nguy1269@algonquinlive.com">
+      <img class="mail" src="images/mail-image.webp" alt="">
+      <span class="visually-hidden">Email Dang Nguyen</span>
+    </a>
+  </nav>
 </footer>
 
 </body>
