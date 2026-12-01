@@ -1,15 +1,20 @@
 # MidTerm-Website
 
+ASSIGNMENT WEEK 12:
+ W3C Validator Check:
+ ![Accessibility Testing on the Projects Page.](/Images/W3C-validator-check.png)
+
+
 ASSIGNMENT WEEK 11:
 
 Changes: Created on the index.html and projects.html
 Lighthouse Audit: 
-![Accessibility Testing on the Projects Page.](/Images/Accessibility_1122_Week11.png)
+![Accessibility Testing on the Projects Page.](/images/accessibility-1122-Week11.png)
 
 Contextual Links: Index and Projects (Under H2)
 
 Schema Check for PROJECTS:
-![SchemaChecker](/Images/SchemaCheck.png)
+![SchemaChecker](/Images/schema-check.png)
 
 Page Departures:
 The page departure from the additional project subpages were done since it seemed a bit redundant to have a page that overviews all projects - while also having multiple subpages looking even deeper into each individual project (when there isn't that much more explaining needed since its a portfolio piece and not a CV.) It was also a lot of unneeded extra work.
@@ -20,7 +25,7 @@ Each page was tested through the Lighthouse feature in the development tools and
 Minor Page Departure:
 I changed the name of the "Legal" page to "Terms of Service" since it simply just made more sense. 
 
-![Accessibility testing on the index page.](/Images/Accessibility.png)
+![Accessibility testing on the index page.](/Images/accessibility.png)
 
 The page also is fully focused (for linked products) with a blue outline when tabbing or focusing on content.
 
